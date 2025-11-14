@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Strony HTML Vax — Photo Gallery</title>
+  <meta name="description" content="Strony HTML Vax — a clean, responsive photo gallery.">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#4f46e5; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px; --radius:16px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,var(--bg),#071022); color:#e6eef8}
+    .wrap{max-width:var(--maxw); margin:36px auto; padding:28px;}
+
+    header{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:0 6px 20px rgba(79,70,229,0.15)}
+    h1{margin:0;font-size:28px;letter-spacing:0.2px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+
+    .controls{display:flex;gap:10px;margin-top:18px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:inherit;cursor:pointer}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:12px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:10px;display:block;transition:transform .35s ease}
+    .card:hover img{transform:scale(1.03)}
+    .caption{margin-top:8px;font-size:14px;color:var(--muted)}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);z-index:60;padding:20px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:calc(100% - 160px); max-height:80vh; border-radius:10px; box-shadow:0 20px 60px rgba(2,6,23,0.7)}
+    .lb-close{position:absolute;top:26px;right:26px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:10px;cursor:pointer}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px}
+
+    /* Responsive tweaks */
+    @media (max-width:520px){.logo{width:56px;height:56px;font-size:16px}.card img{height:140px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">VAX</div>
+      <div>
+        <h1>Strony HTML Vax — Photo Gallery</h1>
+        <p class="lead">A clean, responsive gallery. Click any photo to view larger.</p>
+        <div class="controls">
+          <button class="btn" onclick="shuffleGallery()">Shuffle</button>
+          <button class="btn" onclick="downloadHTML()">Download HTML</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="gallery" id="gallery">
+        <!-- Image cards (replace URLs with your own) -->
+        <div class="card"><img src="https://images.unsplash.com/photo-1507149833265-60c372daea22?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="Landscape 1" data-full="https://images.unsplash.com/photo-1507149833265-60c372daea22?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=1"><div class="caption">Serene landscape</div></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="Portrait 1" data-full="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=2"><div class="caption">Candid portrait</div></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="City 1" data-full="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=3"><div class="caption">Urban sunset</div></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1493244040629-496f6d136cc3?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="Nature 1" data-full="https://images.unsplash.com/photo-1493244040629-496f6d136cc3?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=4"><div class="caption">Forest path</div></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=5" alt="Architecture 1" data-full="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=5"><div class="caption">Modern architecture</div></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=6" alt="Seascape 1" data-full="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=6"><div class="caption">Calm seascape</div></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=7" alt="Travel 1" data-full="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=7"><div class="caption">Mountain view</div></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8" alt="Food 1" data-full="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=8"><div class="caption">Delicious food</div></div>
+      </section>
+    </main>
+
+    <footer>
+      Built with care — Strony HTML Vax. Replace the sample images with your own by editing the <code>&lt;img src=&quot;...&quot;&gt;</code> URLs.
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
+    <button class="lb-close" onclick="closeLightbox()">Close ✕</button>
+    <img id="lbImage" src="" alt="Expanded photo">
+  </div>
+
+  <script>
+    // Open lightbox when image clicked
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lbImage');
+        lbImg.src = img.dataset.full || img.src;
+        lbImg.alt = img.alt || 'Photo';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden','false');
+      });
+    });
+    function closeLightbox(){
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImage');
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden','true');
+      setTimeout(()=>lbImg.src='',250);
+    }
+    // Close on escape or click outside
+    document.getElementById('lightbox').addEventListener('click', (e)=>{ if(e.target.id==='lightbox') closeLightbox(); });
+    document.addEventListener('keydown', e => { if(e.key==='Escape') closeLightbox(); });
+
+    // Shuffle simple
+    function shuffleGallery(){
+      const gallery = document.getElementById('gallery');
+      for(let i=gallery.children.length; i>=0; i--){ gallery.appendChild(gallery.children[Math.random()*i|0]); }
+    }
+
+    // Offer download of current HTML
+    function downloadHTML(){
+      const doc = `<!doctype html>\n${document.documentElement.outerHTML}`;
+      const blob = new Blob([doc],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'strony-html-vax.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
